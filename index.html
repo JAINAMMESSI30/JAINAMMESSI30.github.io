@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jainam Kothari — DevOps & Cloud Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange: #f1541f;
+    --black: #0a0a0a;
+    --cream: #f5f0e8;
+    --font-display: 'Archivo Black', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--black);
+    padding: 18px;
+    font-family: var(--font-body);
+  }
+  a{ color:inherit; text-decoration:none; }
+  .frame{ overflow:hidden; }
+
+  /* shared section paddings */
+  .sec{ padding: 100px 56px; }
+  @media (max-width:760px){ .sec{ padding: 64px 24px; } }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    background: var(--orange);
+    min-height: calc(100vh - 36px);
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding: 28px 40px 48px;
+    position:relative;
+  }
+  .hero-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .id{ font-weight:700; font-size:15px; color:var(--black); }
+  .hero-nav{ display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+  .hero-nav a{
+    font-family: var(--font-display); font-size: clamp(20px,2.6vw,32px);
+    color: var(--black); line-height:1.15; transition: opacity .15s ease;
+  }
+  .hero-nav a:hover{ opacity:.55; }
+  .mark{
+    width:44px; height:44px; border:2.5px solid var(--black); border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-display); font-size:14px; color:var(--black); flex-shrink:0;
+  }
+  .hero-mid{ display:flex; justify-content:flex-end; }
+  .hero-mid p{ max-width:340px; text-align:right; color:var(--black); font-size:15px; line-height:1.6; font-weight:500; }
+
+  .wordmark{
+    font-family: var(--font-display);
+    font-size: clamp(72px, 15vw, 220px);
+    line-height:0.85; color: var(--black); letter-spacing:-0.02em;
+    display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px;
+  }
+  .hero-foot{
+    display:flex; justify-content:space-between; align-items:flex-end; margin-top:18px;
+  }
+  .hero-foot .role{ font-size:14px; font-weight:600; color:var(--black); max-width:280px; }
+  .hero-foot .copy{ font-size:12px; color:var(--black); opacity:.7; font-weight:500; }
+
+  /* ---------------- ABOUT ---------------- */
+  .about{ background: var(--black); color: var(--cream); }
+  .label{
+    font-family: var(--font-display); font-size:13px; letter-spacing:.12em;
+    color: var(--orange); margin-bottom:26px; display:block;
+  }
+  .about-grid{ display:grid; grid-template-columns: 1fr 1.3fr; gap:60px; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; gap:32px; } }
+  .about-title{ font-family: var(--font-display); font-size: clamp(30px,4vw,46px); line-height:1.05; }
+  .about-body{ font-size:16.5px; line-height:1.75; color:#cfc8bd; }
+  .about-badges{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+  .badge{
+    border:2px solid var(--orange); border-radius:6px; padding:12px 18px; min-width:140px;
+    display:inline-block; transition: background .15s ease;
+  }
+  .badge:hover{ background: var(--orange); }
+  .badge:hover b, .badge:hover span{ color: var(--black); }
+  .badge b{ display:block; font-family: var(--font-display); font-size:13px; color:var(--orange); margin-bottom:3px; transition: color .15s ease; }
+  .badge span{ font-size:12px; color:#9a9488; transition: color .15s ease; }
+
+  /* ---------------- EXPERIENCE ---------------- */
+  .exp{ background: var(--orange); color: var(--black); }
+  .exp-entry{ border-top:3px solid var(--black); padding: 34px 0; display:grid; grid-template-columns: 200px 1fr; gap: 30px; }
+  .exp-entry:last-child{ border-bottom:3px solid var(--black); }
+  @media (max-width:700px){ .exp-entry{ grid-template-columns:1fr; gap:10px; } }
+  .exp-date{ font-family: var(--font-body); font-weight:700; font-size:14px; }
+  .exp-role{ font-family: var(--font-display); font-size: clamp(20px,2.4vw,28px); margin-bottom:2px; }
+  .exp-org{ font-weight:600; font-size:14px; margin-bottom:14px; }
+  .exp-entry ul{ list-style:none; }
+  .exp-entry li{ font-size:15px; font-weight:500; margin-bottom:9px; padding-left:18px; position:relative; }
+  .exp-entry li::before{ content:'—'; position:absolute; left:0; }
+
+  /* ---------------- SKILLS ---------------- */
+  .skills{ background: var(--black); color: var(--cream); }
+  .skill-group{ margin-bottom:34px; }
+  .skill-group:last-child{ margin-bottom:0; }
+  .skill-cat{ font-family: var(--font-display); font-size:14px; color:var(--orange); margin-bottom:14px; }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:10px; }
+  .skill-tags span{
+    font-size:14px; font-weight:600; padding: 9px 16px; border:2px solid #33322f; border-radius:30px; color:var(--cream);
+    transition: border-color .15s ease;
+  }
+  .skill-tags span:hover{ border-color: var(--orange); }
+
+  /* ---------------- PROJECTS ---------------- */
+  .projects{ background: var(--orange); color: var(--black); }
+  .proj-list{ display:flex; flex-direction:column; }
+  .proj-item{ border-top:3px solid var(--black); padding: 30px 0; display:grid; grid-template-columns: 1fr auto; gap:20px; align-items:start; }
+  .proj-item:last-child{ border-bottom:3px solid var(--black); }
+  .proj-title{ font-family: var(--font-display); font-size: clamp(19px,2.2vw,26px); margin-bottom:8px; }
+  .proj-desc{ font-size:14.5px; font-weight:500; max-width:600px; line-height:1.6; }
+  .proj-stack{ margin-top:10px; font-size:12.5px; font-weight:700; letter-spacing:.03em; }
+  .proj-metric{
+    font-family: var(--font-display); font-size:14px; background: var(--black); color: var(--orange);
+    padding:10px 16px; border-radius:6px; white-space:nowrap; height:fit-content;
+  }
+  @media (max-width:700px){ .proj-item{ grid-template-columns:1fr; } .proj-metric{ width:fit-content; } }
+
+  /* ---------------- CONTACT ---------------- */
+  .contact{ background: var(--black); color: var(--cream); min-height: 70vh; display:flex; flex-direction:column; justify-content:space-between; }
+  .contact-title{ font-family: var(--font-display); font-size: clamp(48px, 9vw, 110px); line-height:0.95; color:var(--cream); margin: 20px 0 34px; }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:16px; }
+  .clink{
+    font-family: var(--font-body); font-weight:700; font-size:15px; border:2px solid var(--cream); color:var(--cream);
+    padding:14px 24px; border-radius:6px; transition: all .15s ease;
+  }
+  .clink:hover{ background: var(--orange); border-color: var(--orange); color:var(--black); }
+  .contact-foot{ display:flex; justify-content:space-between; font-size:12px; color:#8a8378; margin-top:60px; flex-wrap:wrap; gap:10px; }
+
+  :focus-visible{ outline: 3px solid var(--cream); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="id">Jainam Kothari</div>
+      <div class="mark">JK</div>
+    </div>
+    <div class="hero-mid">
+      <div class="hero-nav">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="wordmark"><span>JAINAM</span></div>
+      <div class="hero-foot">
+        <div class="role">DevOps &amp; Cloud Engineer — AWS, Terraform, Kubernetes, CI/CD</div>
+        <div class="copy">© 2026 Jainam Kothari. All rights reserved.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec about" id="about">
+    <span class="label">// ABOUT</span>
+    <div class="about-grid">
+      <div class="about-title">Building infrastructure<br>that just works.</div>
+      <div>
+        <p class="about-body">I'm a DevOps and Cloud Engineer working across AWS, Terraform, Docker, Kubernetes, and Jenkins to design, automate, and secure deployment workflows. My work spans infrastructure provisioning, container orchestration, monitoring, and CI/CD — turning manual, error-prone processes into repeatable, reliable systems.</p>
+        <div class="about-badges">
+          <a class="badge" href="https://www.credly.com/badges/439e7f68-ef9d-4c1d-90bc-3fbad3f3f775" target="_blank" rel="noopener"><b>AWS CCP ↗</b><span>CLF-C02 Certified</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="sec exp" id="experience">
+    <span class="label" style="color:var(--black);">// EXPERIENCE</span>
+    <div class="exp-entry">
+      <div class="exp-date">Dec '25 — Apr '26</div>
+      <div>
+        <div class="exp-role">DevOps Intern</div>
+        <div class="exp-org">NextGenSoft</div>
+        <ul>
+          <li>Built end-to-end CI/CD pipelines in Jenkins and GitHub Actions with webhook triggers, cutting manual steps from build to deploy.</li>
+          <li>Containerized applications with Docker and Kubernetes — Dockerfiles, manifests, services, config maps.</li>
+          <li>Automated provisioning with Terraform and Ansible across cloud and on-prem environments.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div class="exp-date">Feb '24 — Apr '25</div>
+      <div>
+        <div class="exp-role">Junior Cloud Specialist</div>
+        <div class="exp-org">Smart WebTech</div>
+        <ul>
+          <li>Managed AWS infrastructure — EC2, S3, VPC, IAM — for secure, cost-optimized workloads.</li>
+          <li>Built CloudWatch monitoring and alerting to catch bottlenecks and cut downtime.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec skills" id="skills">
+    <span class="label">// SKILLS</span>
+    <div class="skill-group">
+      <div class="skill-cat">Cloud &amp; Infrastructure</div>
+      <div class="skill-tags"><span>AWS EC2</span><span>AWS S3</span><span>AWS VPC</span><span>AWS IAM</span><span>Terraform</span><span>Ansible</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-cat">DevOps &amp; CI/CD</div>
+      <div class="skill-tags"><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>GitHub Actions</span><span>Git</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-cat">Monitoring &amp; Security</div>
+      <div class="skill-tags"><span>Prometheus</span><span>Grafana</span><span>Istio</span><span>OPA</span><span>Zero-Trust Networking</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-cat">Languages</div>
+      <div class="skill-tags"><span>Python</span><span>Bash</span><span>C/C++</span><span>YAML</span><span>SQL</span></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sec projects" id="projects">
+    <span class="label" style="color:var(--black);">// PROJECTS</span>
+    <div class="proj-list">
+      <div class="proj-item">
+        <div>
+          <div class="proj-title">Three-Tier Cloud Infrastructure</div>
+          <div class="proj-desc">Provisioned a 3-tier AWS architecture (web, app, DB) with reusable Terraform modules — VPC, subnets, security groups, auto-scaling.</div>
+          <div class="proj-stack">TERRAFORM · AWS VPC · AUTO SCALING</div>
+        </div>
+        <div class="proj-metric">−80% setup time</div>
+      </div>
+      <div class="proj-item">
+        <div>
+          <div class="proj-title">End-to-End CI/CD Pipeline</div>
+          <div class="proj-desc">Automated build, test, and deploy with Jenkins and GitHub webhooks, with Prometheus + Grafana for real-time metrics.</div>
+          <div class="proj-stack">JENKINS · PROMETHEUS · GRAFANA</div>
+        </div>
+        <div class="proj-metric">−60% deploy time</div>
+      </div>
+      <div class="proj-item">
+        <div>
+          <div class="proj-title">Secured Kubernetes Cluster</div>
+          <div class="proj-desc">Hardened a cluster with Istio mTLS and OPA/Gatekeeper policies, enforcing zero-trust between microservices.</div>
+          <div class="proj-stack">KUBERNETES · ISTIO · OPA</div>
+        </div>
+        <div class="proj-metric">Zero-trust</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact">
+    <div>
+      <span class="label">// CONTACT</span>
+      <div class="contact-title">Let's<br>work together.</div>
+      <div class="contact-links">
+        <a class="clink" href="mailto:jainamk2004@gmail.com">jainamk2004@gmail.com</a>
+        <a class="clink" href="https://linkedin.com/in/jainam-kothari" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="clink" href="https://github.com/JAINAMMESSI30" target="_blank" rel="noopener">GitHub</a>
+        <a class="clink" href="tel:+919104259596">+91 91042 59596</a>
+      </div>
+    </div>
+    <div class="contact-foot">
+      <span>G H Patel College of Engineering &amp; Technology, Anand — B.Tech IT, 2022–2026</span>
+      <span>© 2026 Jainam Kothari. All rights reserved.</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
